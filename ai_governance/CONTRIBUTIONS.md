@@ -10,8 +10,8 @@ problems found along the way are documented in `AI_AUDIT.md`.
 | # | Module | Scope | Main files | Owner |
 |---|--------|-------|------------|-------|
 | 1 | Data & EDA | Loading with `index_col=0`, anomaly audit (`age == 0`, codes 96/98, `DebtRatio`, missing values), stratified 60/20/20 split, EDA figures | `src/data_prep.py`, `src/eda.py`, `results/eda_stats.json` | Mehdi Tazi |
-| 2 | Preprocessing & Baseline | Row-wise rules, leakage-free `CreditPreprocessor` fitted on Train only, L2 logistic-regression baseline, 5-fold stratified CV | `src/data_prep.py`, `src/pipeline.py` (baseline, `cv_baseline`) | Mehdi Tazi |
-| 3 | Advanced Models & Calibration | Random Forest, LightGBM, XGBoost with class weighting; Platt vs isotonic calibration with `FrozenEstimator`; out-of-fold comparison on Validation; model selection | `src/pipeline.py` (`make_models`, `calibrate_oof`, selection) | Mehdi Tazi |
+| 2 | Preprocessing & Baseline | Row-wise rules, leakage-free `CreditPreprocessor` fitted on Train only, L2 logistic-regression baseline, 5-fold stratified CV | `src/data_prep.py` (`CreditPreprocessor`, raw and enriched), `src/pipeline.py` (baseline, `cv_baseline`), `tests/test_pipeline.py` | Mehdi Tazi |
+| 3 | Advanced Models & Calibration | Random Forest, LightGBM, XGBoost with class weighting; Platt vs isotonic calibration with `FrozenEstimator`; out-of-fold comparison on Validation; model selection, SHAP interpretability, false-negative analysis | `src/pipeline.py` (`make_models`, `calibrate_oof`, selection), `src/explain.py` (SHAP, error analysis) | Mehdi Tazi |
 | 4 | Business Decision & Reporting | Profit-optimal cut-off under a default-rate cap, sensitivity analysis, single Test evaluation, notebook, PDF report, slides, governance files, Moodle packaging | `src/pipeline.py` (`optimize_cutoff`, `evaluate_test_once`), `notebooks/`, `src/make_report.py`, `src/make_slides.py`, `ai_governance/`, `build_submission.py` | Mehdi Tazi |
 
 ## Responsibilities that stay with the author

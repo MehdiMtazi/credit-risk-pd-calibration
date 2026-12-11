@@ -1,6 +1,6 @@
 # Prompt Log
 
-Eight structured entries covering the constraints imposed on the AI assistant (Claude Code) and what came out of each step.
+Nine structured entries covering the constraints imposed on the AI assistant (Claude Code) and what came out of each step.
 Prompts are summarised, not quoted verbatim. Language rule used throughout: explanations in French in the chat, every
 artefact (code, comments, figures, report, slides, markdown) in English.
 
@@ -38,3 +38,8 @@ artefact (code, comments, figures, report, slides, markdown) in English.
 ### Entry 8 - Final deliverables (Block 3)
 - **Prompt:** Generate in English, by script and strictly from `results/metrics.json` and `results/eda_stats.json`: a 5-6 page PDF report with the required section structure, a 10-12 slide PowerPoint deck, `CONTRIBUTIONS.md` (all four modules to Mehdi Tazi), this prompt log (entries 1-8), `AI_AUDIT.md` with six named errors/limitations, and `build_submission.py` producing `Group_Solo_DS_Project.zip` with only the required tree and no `data/`.
 - **Outcome:** `src/make_report.py` (5 pages), `src/make_slides.py` (12 slides), the three governance files and the packaging script were produced and checked: the zip content is listed and compared with the required tree by the script itself. During this step the assistant also measured two figures it had previously stated from memory (maximum of `RevolvingUtilization`, share of `DebtRatio > 1` when income is missing) and stored them in `results/eda_stats.json` so the report reads them from data.
+
+### Entry 9 - Quality revision: feature engineering, SHAP, error analysis, tests (post-Block 3)
+- **Prompt:** Within 25 minutes, without data leakage: (1) winsorise `RevolvingUtilization` at the Train p99 and add `TotalPastDue`, `SeriousLateRatio`, `IncomePerDependent` in `CreditPreprocessor`, then compare the raw baseline with an enriched logistic regression and the tree models; (2) SHAP (`TreeExplainer`) on a stratified Validation sample of 2,000 for XGBoost, plus a false-negative vs true-negative comparison at the retained cut-off, exported to `results/metrics.json`; (3) integer x ticks with `MaxNLocator(integer=True)`, updated PDF (5-6 pages) and slides (11-12, no overflow, 4-5 short bullets on the dense slides); (4) 3-4 `pytest` tests (no index overlap, p99 learned on Train only, no NaN), updated governance files, regenerated zip including `tests/`, clean commit and push without data, `.venv/` or zip.
+- **Constraints imposed:** same leakage rules as before; the raw baseline must stay in every comparison; Test still scored once in code.
+- **Outcome:** `CreditPreprocessor(enrich=...)`, `src/explain.py`, `tests/test_pipeline.py` (4 test functions, 5 cases) added. Measured: winsorising `RevolvingUtilization` alone lifts the logistic Validation AUC from 0.8207 to 0.8541, the three features add 0.0031, XGBoost is unchanged (0.8657 -> 0.8660). Two ablations (logistic with the cap only, XGBoost on original features) were added so the explanation is measured, not assumed. The profit gain over the raw baseline is split into calibration (+263), feature engineering (+60) and model (+24) per applicant. `AI_AUDIT.md` was updated (items 1, 3, 4, 5, 6).

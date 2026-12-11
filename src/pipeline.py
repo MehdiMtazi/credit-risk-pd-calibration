@@ -41,6 +41,7 @@ from xgboost import XGBClassifier
 
 from data_prep import (RANDOM_STATE, ROOT, CreditPreprocessor, clean_deterministic, load_raw,
                        split_60_20_20)
+from explain import error_analysis, shap_summary
 
 # numpy 2.0.x + Apple Accelerate raises spurious "divide by zero / overflow / invalid value in
 # matmul" warnings even when the result is exact (checked: matmul == einsum == long-double sum).
@@ -93,11 +94,15 @@ def make_models(scale_pos_weight: float) -> dict:
     """Baseline + 3 advanced models. Tree models are re-weighted for the rare class, which
     deliberately distorts their probabilities: that is what calibration must repair."""
     def tree_pipe(clf):
-        return Pipeline([("prep", CreditPreprocessor()), ("clf", clf)])
+        return Pipeline([("prep", CreditPreprocessor(enrich=True)), ("clf", clf)])
 
     return {
         "LogReg_L2": Pipeline([
             ("prep", CreditPreprocessor()), ("scale", StandardScaler()),
+            ("clf", LogisticRegression(penalty="l2", C=1.0, max_iter=1000, random_state=RANDOM_STATE))]),
+        # Same model as the baseline but on engineered features (p99 caps and ratios learned on Train).
+        "LogReg_L2_enriched": Pipeline([
+            ("prep", CreditPreprocessor(enrich=True)), ("scale", StandardScaler()),
             ("clf", LogisticRegression(penalty="l2", C=1.0, max_iter=1000, random_state=RANDOM_STATE))]),
         "RandomForest": tree_pipe(RandomForestClassifier(
             n_estimators=300, max_depth=10, min_samples_leaf=50, max_features="sqrt",
@@ -178,11 +183,15 @@ def evaluate_test_once(frozen: dict, X_te, y_te) -> dict:
     y = y_te.to_numpy()
     p_base = frozen["baseline"].predict_proba(X_te)[:, 1]
     p_base_cal = frozen["baseline_cal"].predict_proba(X_te)[:, 1]
+    p_enr_raw = frozen["enr_raw"].predict_proba(X_te)[:, 1]
+    p_enr_cal = frozen["enr_cal"].predict_proba(X_te)[:, 1]
     p_raw = frozen["final_raw"].predict_proba(X_te)[:, 1]
     p_cal = frozen["final_cal"].predict_proba(X_te)[:, 1]
     res = {
         "metrics": {"baseline_LogReg_L2": score_metrics(y, p_base),
                     "baseline_LogReg_L2_calibrated_isotonic": score_metrics(y, p_base_cal),
+                    "LogReg_L2_enriched_raw": score_metrics(y, p_enr_raw),
+                    "LogReg_L2_enriched_calibrated_isotonic": score_metrics(y, p_enr_cal),
                     f"{frozen['name']}_raw": score_metrics(y, p_raw),
                     f"{frozen['name']}_calibrated_{frozen['method']}": score_metrics(y, p_cal)},
         "profit": {
@@ -191,6 +200,8 @@ def evaluate_test_once(frozen: dict, X_te, y_te) -> dict:
                                    "threshold": frozen["thr_base"]},
             "baseline_LogReg_L2_calibrated": {**realized(y, p_base_cal, frozen["thr_base_cal"], R, L),
                                               "threshold": frozen["thr_base_cal"]},
+            "LogReg_L2_enriched_calibrated": {**realized(y, p_enr_cal, frozen["thr_enr_cal"], R, L),
+                                              "threshold": frozen["thr_enr_cal"]},
             "final_raw_uncalibrated": {**realized(y, p_raw, frozen["thr_raw"], R, L),
                                        "threshold": frozen["thr_raw"],
                                        "expected_profit_claimed": expected_profit(p_raw, frozen["thr_raw"], R, L)},
@@ -235,7 +246,9 @@ def fig_roc_pr(y_val, val_raw: dict, final_label: str, final_oof) -> None:
 
 
 def fig_calibration_grid(y_val, variants: dict) -> None:
-    fig, axes = plt.subplots(2, 2, figsize=(10, 9))
+    fig, axes = plt.subplots(2, 3, figsize=(15, 9))
+    for ax in axes.ravel()[len(variants):]:
+        ax.axis("off")
     for ax, (name, probs) in zip(axes.ravel(), variants.items()):
         hi = 0.0
         for label, p in probs.items():
@@ -373,12 +386,16 @@ def run() -> dict:
     p_base_cal_oof = cal_oof["LogReg_L2"]["isotonic"]
     opt_base_cal = optimize_cutoff(p_base_cal_oof, R, L, cap)
     base_cal = CalibratedClassifierCV(FrozenEstimator(models["LogReg_L2"]), method="isotonic").fit(X_val, y_val)
+    p_enr_cal_oof = cal_oof["LogReg_L2_enriched"]["isotonic"]
+    opt_enr_cal = optimize_cutoff(p_enr_cal_oof, R, L, cap)
+    enr_cal = CalibratedClassifierCV(FrozenEstimator(models["LogReg_L2_enriched"]), method="isotonic").fit(X_val, y_val)
     out["business_val"] = {
         "loss_per_default": L, "revenue_per_repaid_loan": R, "max_default_rate": cap,
         "break_even_pd": R / (R + L),
         "accept_all": realized(yv, np.zeros(len(yv)), 1.0, R, L),
         "baseline_LogReg_L2": {**opt_base, **realized(yv, val_raw["LogReg_L2"], opt_base["threshold"], R, L)},
         "baseline_LogReg_L2_calibrated_oof": {**opt_base_cal, **realized(yv, p_base_cal_oof, opt_base_cal["threshold"], R, L)},
+        "LogReg_L2_enriched_calibrated_oof": {**opt_enr_cal, **realized(yv, p_enr_cal_oof, opt_enr_cal["threshold"], R, L)},
         "final_raw_uncalibrated": {**opt_raw, **realized(yv, p_raw_final, opt_raw["threshold"], R, L)},
         "final_calibrated_oof": {**opt_cal, **realized(yv, p_oof_final, opt_cal["threshold"], R, L)},
     }
@@ -398,11 +415,28 @@ def run() -> dict:
     imp = pd.DataFrame({"mean": pi.importances_mean, "std": pi.importances_std}, index=X_val.columns)
     out["feature_importance_val"] = imp.sort_values("mean", ascending=False).round(5).to_dict("index")
 
+    # --- ablation: does feature engineering help the best tree model? (Validation only) ---
+    xgb_orig = clone(models["XGBoost"]).set_params(prep__enrich=False).fit(X_tr, y_tr)
+    p_xo = xgb_orig.predict_proba(X_val)[:, 1]
+    out["ablation_xgboost_original_features"] = {
+        "val_raw": score_metrics(y_val, p_xo),
+        "val_oof_isotonic": score_metrics(y_val, calibrate_oof(xgb_orig, X_val, y_val, "isotonic"))}
+
+    # --- ablation: how much of the logistic gain is due to winsorising RevolvingUtilization alone? ---
+    lr_cap = clone(models["LogReg_L2"]).set_params(prep__cap_ru_only=True).fit(X_tr, y_tr)
+    out["ablation_logreg_ru_cap_only"] = {"val_raw": score_metrics(y_val, lr_cap.predict_proba(X_val)[:, 1])}
+
+    # --- interpretability and error analysis (Validation only) ---
+    out["shap_xgboost"] = shap_summary(models["XGBoost"], X_val, y_val)
+    out["error_analysis_val"] = {"model": f"{best_name} + {best_method}",
+                                 **error_analysis(final_raw, X_val, y_val, p_oof_final, opt_cal["threshold"])}
+
     # --- Test: ONE evaluation of a pre-fixed set ---
     frozen = {"name": best_name, "method": best_method, "baseline": models["LogReg_L2"],
               "final_raw": final_raw, "final_cal": final_cal, "thr_cal": opt_cal["threshold"],
               "thr_raw": opt_raw["threshold"], "thr_base": opt_base["threshold"],
-              "baseline_cal": base_cal, "thr_base_cal": opt_base_cal["threshold"]}
+              "baseline_cal": base_cal, "thr_base_cal": opt_base_cal["threshold"],
+              "enr_raw": models["LogReg_L2_enriched"], "enr_cal": enr_cal, "thr_enr_cal": opt_enr_cal["threshold"]}
     test = evaluate_test_once(frozen, X_te, y_te)
     probs_test = test.pop("_probs")
     out["test"] = test

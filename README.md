@@ -34,6 +34,7 @@ python src/eda.py             # EDA figures and results/eda_stats.json
 python src/make_report.py     # report/Report_Group_Solo.pdf
 python src/make_slides.py     # slides/Presentation_Group_Solo.pptx
 python build_submission.py    # Group_Solo_DS_Project.zip for Moodle
+python -m pytest -q           # leakage and sanity tests (needs data/cs-training.csv)
 ```
 
 `src/pipeline.py` writes `results/metrics.json` and the figures in `report/figures/`.
@@ -45,7 +46,8 @@ The notebook `notebooks/credit_risk_pd_pipeline.ipynb` runs the whole analysis t
 
 | Path | Content |
 |---|---|
-| `src/` | data preparation, EDA, pipeline, report and slide generators |
+| `src/` | data preparation, EDA, pipeline, SHAP/error analysis, report and slide generators |
+| `tests/` | pytest checks: no split overlap, Train-only p99, no NaN, feature formulas |
 | `notebooks/` | executed analysis notebook |
 | `results/` | `metrics.json`, `eda_stats.json` |
 | `report/`, `slides/` | PDF report, figures, PowerPoint |

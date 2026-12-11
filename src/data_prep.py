@@ -68,25 +68,52 @@ def split_60_20_20(df: pd.DataFrame):
     return X_tr, X_val, X_te, y_tr, y_val, y_te
 
 
+RU_COL = "RevolvingUtilizationOfUnsecuredLines"
+LATE_30_59, LATE_60_89, LATE_90 = LATE_COLS[0], LATE_COLS[2], LATE_COLS[1]
+ENGINEERED = ["TotalPastDue", "SeriousLateRatio", "IncomePerDependent"]
+
+
 class CreditPreprocessor(BaseEstimator, TransformerMixin):
-    """Learned preprocessing, fitted on TRAIN only:
-    median imputation, missing-value indicators, DebtRatio capping at the train p99.
+    """Learned preprocessing, fitted on TRAIN only.
+
+    enrich=False (raw baseline): median imputation, missing-value indicators, DebtRatio cap at the Train p99.
+    enrich=True  (feature engineering), additionally:
+      * RevolvingUtilization winsorised at its Train p99;
+      * TotalPastDue       = 30-59d + 60-89d + 90d+ late counts;
+      * SeriousLateRatio   = 90d+ late count / TotalPastDue (0 when TotalPastDue == 0);
+      * IncomePerDependent = MonthlyIncome / (1 + NumberOfDependents), both AFTER imputation.
+    Every statistic (medians, p99 caps) is learned in fit(); transform() only applies them.
     Scaling is a separate StandardScaler step in the Pipeline (needed by LogReg only).
     """
+
+    def __init__(self, enrich: bool = False, cap_ru_only: bool = False):
+        self.enrich = enrich
+        self.cap_ru_only = cap_ru_only  # ablation: winsorise RevolvingUtilization only, no new feature
 
     def fit(self, X: pd.DataFrame, y=None):
         self.columns_ = list(X.columns)
         self.medians_ = X.median(numeric_only=True)
         self.debt_cap_ = float(X[CAP_COL].quantile(CAP_QUANTILE))
+        self.ru_cap_ = float(X[RU_COL].quantile(CAP_QUANTILE))
         return self
 
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
+        if not isinstance(X, pd.DataFrame):
+            X = pd.DataFrame(X, columns=self.columns_)
         out = X.copy()
         for col in MISSING_FLAG_COLS:  # age==0 is too rare for an indicator
             out[f"{col}_missing"] = out[col].isna().astype(int)
         out[CAP_COL] = out[CAP_COL].clip(upper=self.debt_cap_)
+        if self.enrich or self.cap_ru_only:
+            out[RU_COL] = out[RU_COL].clip(upper=self.ru_cap_)
         out = out.fillna(self.medians_)
+        if self.enrich:
+            total = out[LATE_30_59] + out[LATE_60_89] + out[LATE_90]
+            out["TotalPastDue"] = total
+            out["SeriousLateRatio"] = np.where(total > 0, out[LATE_90] / total.where(total > 0, 1), 0.0)
+            out["IncomePerDependent"] = out["MonthlyIncome"] / (1 + out["NumberOfDependents"])
         return out
 
     def get_feature_names_out(self, input_features=None):
-        return np.array(self.columns_ + [f"{c}_missing" for c in MISSING_FLAG_COLS])
+        names = self.columns_ + [f"{c}_missing" for c in MISSING_FLAG_COLS]
+        return np.array(names + (ENGINEERED if self.enrich else []))

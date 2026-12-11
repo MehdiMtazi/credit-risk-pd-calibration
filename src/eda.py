@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 from data_prep import (FLAG_LATE_CODE, LATE_CODES, LATE_COLS, ROOT, TARGET,
                        clean_deterministic, load_raw, split_60_20_20)
@@ -123,8 +124,11 @@ def main() -> dict:
               "NumberOfTime60-89DaysPastDueNotWorse": "60-89 days past due"}
     for ax, col in zip(axes, LATE_COLS):
         grp = train[col].clip(upper=6).dropna().astype(int)
-        (train.groupby(grp)[TARGET].mean() * 100).plot.bar(ax=ax, color="#C44E52")
-        ax.set(title=titles[col], xlabel="count (6 = 6+)")
+        rate = train.loc[grp.index, TARGET].groupby(grp).mean() * 100
+        ax.bar(rate.index, rate.values, color="#C44E52")
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))  # integer ticks only
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: "6+" if round(v) == 6 else str(int(round(v)))))
+        ax.set(title=titles[col], xlabel="late-payment count (6+ = 6 or more)")
     axes[0].set_ylabel("Default rate (%)")
     save("eda_late_payments.png")
 

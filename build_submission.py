@@ -5,6 +5,7 @@ The archive contains ONLY the required tree (no data/, results/, slides/, figure
     requirements.txt
     notebooks/
     src/
+    tests/
     report/Report_Group_Solo.pdf
     ai_governance/
 
@@ -20,8 +21,8 @@ ROOT = Path(__file__).resolve().parent
 ZIP_PATH = ROOT / "Group_Solo_DS_Project.zip"
 
 REQUIRED_FILES = ["requirements.txt", "report/Report_Group_Solo.pdf"]
-REQUIRED_DIRS = ["notebooks", "src", "ai_governance"]
-JUNK_DIRS = {"__pycache__", ".ipynb_checkpoints", ".venv", ".git"}
+REQUIRED_DIRS = ["notebooks", "src", "tests", "ai_governance"]
+JUNK_DIRS = {"__pycache__", ".ipynb_checkpoints", ".pytest_cache", ".venv", ".git"}
 JUNK_SUFFIXES = {".pyc", ".pyo", ".DS_Store"}
 
 
