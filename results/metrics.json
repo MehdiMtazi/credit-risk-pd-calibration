@@ -1,0 +1,686 @@
+{
+  "config": {
+    "random_state": 42,
+    "scale_pos_weight_train": 13.960106382978724,
+    "business_assumptions_ILLUSTRATIVE": {
+      "exposure_at_default": 10000.0,
+      "lgd": 0.6,
+      "revenue_if_repaid": 1000.0,
+      "max_default_rate": 0.025
+    },
+    "split": {
+      "train": 90000,
+      "val": 30000,
+      "test": 30000
+    }
+  },
+  "models": {
+    "LogReg_L2": {
+      "train_raw": {
+        "roc_auc": 0.8145989336668864,
+        "gini": 0.6291978673337728,
+        "ks": 0.48845622950470813,
+        "pr_auc": 0.35008121363347666,
+        "brier": 0.05270436415052402,
+        "log_loss": 0.1991636042016575,
+        "ece": 0.012814718600810657,
+        "mean_pred": 0.06684909565898116,
+        "base_rate": 0.06684444444444444
+      },
+      "val_raw": {
+        "roc_auc": 0.8207259668296663,
+        "gini": 0.6414519336593325,
+        "ks": 0.5070484175344814,
+        "pr_auc": 0.362979987243632,
+        "brier": 0.05205929735490586,
+        "log_loss": 0.19713435727395287,
+        "ece": 0.013650144589924088,
+        "mean_pred": 0.06680649071082578,
+        "base_rate": 0.06683333333333333
+      },
+      "fit_seconds": 0.1,
+      "val_oof_sigmoid": {
+        "roc_auc": 0.8206160433885816,
+        "gini": 0.6412320867771633,
+        "ks": 0.5070644517479297,
+        "pr_auc": 0.36292320000221484,
+        "brier": 0.05205477327684318,
+        "log_loss": 0.19716021702987344,
+        "ece": 0.012996126169329887,
+        "mean_pred": 0.06683826911210738,
+        "base_rate": 0.06683333333333333
+      },
+      "val_oof_isotonic": {
+        "roc_auc": 0.8181745404304919,
+        "gini": 0.6363490808609837,
+        "ks": 0.5056963770249319,
+        "pr_auc": 0.35097110358277883,
+        "brier": 0.050725144235901166,
+        "log_loss": 0.1913166655094482,
+        "ece": 0.002136844388389619,
+        "mean_pred": 0.06694764503934648,
+        "base_rate": 0.06683333333333333
+      }
+    },
+    "RandomForest": {
+      "train_raw": {
+        "roc_auc": 0.8805980170789243,
+        "gini": 0.7611960341578485,
+        "ks": 0.6065406835344525,
+        "pr_auc": 0.4228414382953359,
+        "brier": 0.13577355627792814,
+        "log_loss": 0.43078150519248154,
+        "ece": 0.257007884945487,
+        "mean_pred": 0.3238523293899314,
+        "base_rate": 0.06684444444444444
+      },
+      "val_raw": {
+        "roc_auc": 0.8643090256142105,
+        "gini": 0.728618051228421,
+        "ks": 0.5781763665492458,
+        "pr_auc": 0.4030662251628694,
+        "brier": 0.13584253444117378,
+        "log_loss": 0.43117670563903215,
+        "ece": 0.2545391987075021,
+        "mean_pred": 0.32137253204083543,
+        "base_rate": 0.06683333333333333
+      },
+      "fit_seconds": 1.7,
+      "val_oof_sigmoid": {
+        "roc_auc": 0.8639599964190257,
+        "gini": 0.7279199928380513,
+        "ks": 0.5787425524418993,
+        "pr_auc": 0.4016599764244083,
+        "brier": 0.04904475956754395,
+        "log_loss": 0.1781235078150005,
+        "ece": 0.0046666180738105896,
+        "mean_pred": 0.06683871837884331,
+        "base_rate": 0.06683333333333333
+      },
+      "val_oof_isotonic": {
+        "roc_auc": 0.861617317663156,
+        "gini": 0.7232346353263119,
+        "ks": 0.5752302579860404,
+        "pr_auc": 0.3919926405838851,
+        "brier": 0.048878051807339534,
+        "log_loss": 0.17835655919917467,
+        "ece": 0.0015262351975838442,
+        "mean_pred": 0.066875731208893,
+        "base_rate": 0.06683333333333333
+      }
+    },
+    "LightGBM": {
+      "train_raw": {
+        "roc_auc": 0.9076718450424195,
+        "gini": 0.815343690084839,
+        "ks": 0.6511041996854517,
+        "pr_auc": 0.44949813917501624,
+        "brier": 0.12780952478218002,
+        "log_loss": 0.403858911820488,
+        "ece": 0.2306606372541732,
+        "mean_pred": 0.2975050816986176,
+        "base_rate": 0.06684444444444444
+      },
+      "val_raw": {
+        "roc_auc": 0.8633856241696172,
+        "gini": 0.7267712483392343,
+        "ks": 0.5796038569409661,
+        "pr_auc": 0.4058453762932154,
+        "brier": 0.13155187831090198,
+        "log_loss": 0.4150190848121863,
+        "ece": 0.2274302390231703,
+        "mean_pred": 0.2942635723565037,
+        "base_rate": 0.06683333333333333
+      },
+      "fit_seconds": 1.2,
+      "val_oof_sigmoid": {
+        "roc_auc": 0.8629570474599357,
+        "gini": 0.7259140949198715,
+        "ks": 0.5789769191951359,
+        "pr_auc": 0.40456745324785165,
+        "brier": 0.04921381504399354,
+        "log_loss": 0.17875318244521493,
+        "ece": 0.007368246758066112,
+        "mean_pred": 0.06683511083006782,
+        "base_rate": 0.06683333333333333
+      },
+      "val_oof_isotonic": {
+        "roc_auc": 0.8609160613379926,
+        "gini": 0.7218321226759852,
+        "ks": 0.579105103823759,
+        "pr_auc": 0.39465912529343206,
+        "brier": 0.04863425803751572,
+        "log_loss": 0.1777929379774544,
+        "ece": 0.0014506875044933798,
+        "mean_pred": 0.0668090497519126,
+        "base_rate": 0.06683333333333333
+      }
+    },
+    "XGBoost": {
+      "train_raw": {
+        "roc_auc": 0.8832393777101161,
+        "gini": 0.7664787554202321,
+        "ks": 0.6084801360340166,
+        "pr_auc": 0.43193453391338715,
+        "brier": 0.13754008498990036,
+        "log_loss": 0.4330435768356744,
+        "ece": 0.24808121947381234,
+        "mean_pred": 0.3149256408214569,
+        "base_rate": 0.06684444444444444
+      },
+      "val_raw": {
+        "roc_auc": 0.8656908274054994,
+        "gini": 0.7313816548109988,
+        "ks": 0.5827205517194689,
+        "pr_auc": 0.40854711416819384,
+        "brier": 0.1375698237060368,
+        "log_loss": 0.43428103294681,
+        "ece": 0.24496462602416674,
+        "mean_pred": 0.31179794669151306,
+        "base_rate": 0.06683333333333333
+      },
+      "fit_seconds": 0.7,
+      "val_oof_sigmoid": {
+        "roc_auc": 0.8652698313156205,
+        "gini": 0.730539662631241,
+        "ks": 0.5820789159446446,
+        "pr_auc": 0.40775885058199796,
+        "brier": 0.048967190959336625,
+        "log_loss": 0.17774445076349038,
+        "ece": 0.008000056601128673,
+        "mean_pred": 0.06683959541037936,
+        "base_rate": 0.06683333333333333
+      },
+      "val_oof_isotonic": {
+        "roc_auc": 0.8628368532143476,
+        "gini": 0.7256737064286951,
+        "ks": 0.5813671750254654,
+        "pr_auc": 0.39803542661957564,
+        "brier": 0.04841281682903758,
+        "log_loss": 0.17695622767382926,
+        "ece": 0.0025383106276392923,
+        "mean_pred": 0.0668569983586669,
+        "base_rate": 0.06683333333333333
+      }
+    }
+  },
+  "baseline_cv_5fold_train": {
+    "roc_auc": {
+      "mean": 0.8138707488442906,
+      "std": 0.006331283055669241
+    },
+    "gini": {
+      "mean": 0.6277414976885813,
+      "std": 0.012662566111338482
+    },
+    "ks": {
+      "mean": 0.48976615770781445,
+      "std": 0.015222911924090973
+    },
+    "pr_auc": {
+      "mean": 0.35054733624143086,
+      "std": 0.012238371686018086
+    },
+    "brier": {
+      "mean": 0.052741626990878046,
+      "std": 0.0007152831889021153
+    },
+    "log_loss": {
+      "mean": 0.19935355526743906,
+      "std": 0.00198106795875581
+    },
+    "ece": {
+      "mean": 0.01281637716803132,
+      "std": 0.0020449791741426414
+    }
+  },
+  "selection": {
+    "rule": "lowest out-of-fold Validation Brier among calibrated variants",
+    "selected_model": "XGBoost",
+    "selected_method": "isotonic",
+    "val_oof_brier": 0.04841281682903758,
+    "candidates": [
+      {
+        "model": "LogReg_L2",
+        "method": "sigmoid",
+        "val_oof_brier": 0.05205477327684318
+      },
+      {
+        "model": "LogReg_L2",
+        "method": "isotonic",
+        "val_oof_brier": 0.050725144235901166
+      },
+      {
+        "model": "RandomForest",
+        "method": "sigmoid",
+        "val_oof_brier": 0.04904475956754395
+      },
+      {
+        "model": "RandomForest",
+        "method": "isotonic",
+        "val_oof_brier": 0.048878051807339534
+      },
+      {
+        "model": "LightGBM",
+        "method": "sigmoid",
+        "val_oof_brier": 0.04921381504399354
+      },
+      {
+        "model": "LightGBM",
+        "method": "isotonic",
+        "val_oof_brier": 0.04863425803751572
+      },
+      {
+        "model": "XGBoost",
+        "method": "sigmoid",
+        "val_oof_brier": 0.048967190959336625
+      },
+      {
+        "model": "XGBoost",
+        "method": "isotonic",
+        "val_oof_brier": 0.04841281682903758
+      }
+    ]
+  },
+  "business_val": {
+    "loss_per_default": 6000.0,
+    "revenue_per_repaid_loan": 1000.0,
+    "max_default_rate": 0.025,
+    "break_even_pd": 0.14285714285714285,
+    "accept_all": {
+      "n_accepted": 30000,
+      "accept_rate": 1.0,
+      "default_rate_accepted": 0.06683333333333333,
+      "realized_profit": 15965000.0,
+      "profit_per_applicant": 532.1666666666666
+    },
+    "baseline_LogReg_L2": {
+      "threshold": 0.03424978678562594,
+      "accept_rate": 0.3841,
+      "expected_profit": 9506484.877146576,
+      "expected_default_rate": 0.024999877547432048,
+      "feasible": true,
+      "n_accepted": 11523,
+      "default_rate_accepted": 0.014926668402325783,
+      "realized_profit": 10319000.0,
+      "profit_per_applicant": 343.96666666666664
+    },
+    "baseline_LogReg_L2_calibrated_oof": {
+      "threshold": 0.049316054715622754,
+      "accept_rate": 0.7288333333333333,
+      "expected_profit": 17837479.00847711,
+      "expected_default_rate": 0.024998982414747094,
+      "feasible": true,
+      "n_accepted": 21865,
+      "default_rate_accepted": 0.025931854562085525,
+      "realized_profit": 17896000.0,
+      "profit_per_applicant": 596.5333333333333
+    },
+    "final_raw_uncalibrated": {
+      "threshold": 0.031152382493019104,
+      "accept_rate": 0.0136,
+      "expected_profit": 336606.59375,
+      "expected_default_rate": 0.024997676120084876,
+      "feasible": true,
+      "n_accepted": 408,
+      "default_rate_accepted": 0.004901960784313725,
+      "realized_profit": 394000.0,
+      "profit_per_applicant": 13.133333333333333
+    },
+    "final_calibrated_oof": {
+      "threshold": 0.09065040946006775,
+      "accept_rate": 0.8330333333333333,
+      "expected_profit": 20544284.288026392,
+      "expected_default_rate": 0.024999229619959425,
+      "feasible": true,
+      "n_accepted": 24991,
+      "default_rate_accepted": 0.025889320155255892,
+      "realized_profit": 20462000.0,
+      "profit_per_applicant": 682.0666666666667
+    }
+  },
+  "sensitivity_val": [
+    {
+      "lgd": 0.4,
+      "max_default_rate": 0.015,
+      "threshold": 0.04814814776182175,
+      "expected_profit": 18832138.552289456,
+      "n_accepted": 20430,
+      "accept_rate": 0.681,
+      "default_rate_accepted": 0.01595692608908468,
+      "realized_profit": 18800000.0,
+      "profit_per_applicant": 626.6666666666666
+    },
+    {
+      "lgd": 0.4,
+      "max_default_rate": 0.02,
+      "threshold": 0.08668515831232071,
+      "expected_profit": 20774872.88708985,
+      "n_accepted": 23232,
+      "accept_rate": 0.7744,
+      "default_rate_accepted": 0.021263774104683195,
+      "realized_profit": 20762000.0,
+      "profit_per_applicant": 692.0666666666667
+    },
+    {
+      "lgd": 0.4,
+      "max_default_rate": 0.025,
+      "threshold": 0.09065040946006775,
+      "expected_profit": 21789345.92001885,
+      "n_accepted": 24991,
+      "accept_rate": 0.8330333333333333,
+      "default_rate_accepted": 0.025889320155255892,
+      "realized_profit": 21756000.0,
+      "profit_per_applicant": 725.2
+    },
+    {
+      "lgd": 0.4,
+      "max_default_rate": 0.03,
+      "threshold": 0.1428571492433548,
+      "expected_profit": 22640673.74779284,
+      "n_accepted": 26645,
+      "accept_rate": 0.8881666666666667,
+      "default_rate_accepted": 0.030212047288421844,
+      "realized_profit": 22620000.0,
+      "profit_per_applicant": 754.0
+    },
+    {
+      "lgd": 0.4,
+      "max_default_rate": 0.05,
+      "threshold": 0.19456565380096436,
+      "expected_profit": 22707090.674087405,
+      "n_accepted": 27097,
+      "accept_rate": 0.9032333333333333,
+      "default_rate_accepted": 0.032697346569730966,
+      "realized_profit": 22667000.0,
+      "profit_per_applicant": 755.5666666666667
+    },
+    {
+      "lgd": 0.4,
+      "max_default_rate": 1.0,
+      "threshold": 0.19456565380096436,
+      "expected_profit": 22707090.674087405,
+      "n_accepted": 27097,
+      "accept_rate": 0.9032333333333333,
+      "default_rate_accepted": 0.032697346569730966,
+      "realized_profit": 22667000.0,
+      "profit_per_applicant": 755.5666666666667
+    },
+    {
+      "lgd": 0.6,
+      "max_default_rate": 0.015,
+      "threshold": 0.04814814776182175,
+      "expected_profit": 18221393.97320524,
+      "n_accepted": 20430,
+      "accept_rate": 0.681,
+      "default_rate_accepted": 0.01595692608908468,
+      "realized_profit": 18148000.0,
+      "profit_per_applicant": 604.9333333333333
+    },
+    {
+      "lgd": 0.6,
+      "max_default_rate": 0.02,
+      "threshold": 0.08668515831232071,
+      "expected_profit": 19851622.041925788,
+      "n_accepted": 23232,
+      "accept_rate": 0.7744,
+      "default_rate_accepted": 0.021263774104683195,
+      "realized_profit": 19774000.0,
+      "profit_per_applicant": 659.1333333333333
+    },
+    {
+      "lgd": 0.6,
+      "max_default_rate": 0.025,
+      "threshold": 0.09065040946006775,
+      "expected_profit": 20544284.288026392,
+      "n_accepted": 24991,
+      "accept_rate": 0.8330333333333333,
+      "default_rate_accepted": 0.025889320155255892,
+      "realized_profit": 20462000.0,
+      "profit_per_applicant": 682.0666666666667
+    },
+    {
+      "lgd": 0.6,
+      "max_default_rate": 0.03,
+      "threshold": 0.13924050331115723,
+      "expected_profit": 21042543.247178197,
+      "n_accepted": 26630,
+      "accept_rate": 0.8876666666666667,
+      "default_rate_accepted": 0.03019151333082989,
+      "realized_profit": 21002000.0,
+      "profit_per_applicant": 700.0666666666667
+    },
+    {
+      "lgd": 0.6,
+      "max_default_rate": 0.05,
+      "threshold": 0.13924050331115723,
+      "expected_profit": 21042543.247178197,
+      "n_accepted": 26630,
+      "accept_rate": 0.8876666666666667,
+      "default_rate_accepted": 0.03019151333082989,
+      "realized_profit": 21002000.0,
+      "profit_per_applicant": 700.0666666666667
+    },
+    {
+      "lgd": 0.6,
+      "max_default_rate": 1.0,
+      "threshold": 0.13924050331115723,
+      "expected_profit": 21042543.247178197,
+      "n_accepted": 26630,
+      "accept_rate": 0.8876666666666667,
+      "default_rate_accepted": 0.03019151333082989,
+      "realized_profit": 21002000.0,
+      "profit_per_applicant": 700.0666666666667
+    },
+    {
+      "lgd": 0.8,
+      "max_default_rate": 0.015,
+      "threshold": 0.04814814776182175,
+      "expected_profit": 17610649.39412102,
+      "n_accepted": 20430,
+      "accept_rate": 0.681,
+      "default_rate_accepted": 0.01595692608908468,
+      "realized_profit": 17496000.0,
+      "profit_per_applicant": 583.2
+    },
+    {
+      "lgd": 0.8,
+      "max_default_rate": 0.02,
+      "threshold": 0.08668515831232071,
+      "expected_profit": 18928371.196761727,
+      "n_accepted": 23232,
+      "accept_rate": 0.7744,
+      "default_rate_accepted": 0.021263774104683195,
+      "realized_profit": 18786000.0,
+      "profit_per_applicant": 626.2
+    },
+    {
+      "lgd": 0.8,
+      "max_default_rate": 0.025,
+      "threshold": 0.09065040946006775,
+      "expected_profit": 19299222.656033933,
+      "n_accepted": 24991,
+      "accept_rate": 0.8330333333333333,
+      "default_rate_accepted": 0.025889320155255892,
+      "realized_profit": 19168000.0,
+      "profit_per_applicant": 638.9333333333333
+    },
+    {
+      "lgd": 0.8,
+      "max_default_rate": 0.03,
+      "threshold": 0.10722611099481583,
+      "expected_profit": 19479944.776177406,
+      "n_accepted": 26224,
+      "accept_rate": 0.8741333333333333,
+      "default_rate_accepted": 0.029248017083587555,
+      "realized_profit": 19321000.0,
+      "profit_per_applicant": 644.0333333333333
+    },
+    {
+      "lgd": 0.8,
+      "max_default_rate": 0.05,
+      "threshold": 0.10722611099481583,
+      "expected_profit": 19479944.776177406,
+      "n_accepted": 26224,
+      "accept_rate": 0.8741333333333333,
+      "default_rate_accepted": 0.029248017083587555,
+      "realized_profit": 19321000.0,
+      "profit_per_applicant": 644.0333333333333
+    },
+    {
+      "lgd": 0.8,
+      "max_default_rate": 1.0,
+      "threshold": 0.10722611099481583,
+      "expected_profit": 19479944.776177406,
+      "n_accepted": 26224,
+      "accept_rate": 0.8741333333333333,
+      "default_rate_accepted": 0.029248017083587555,
+      "realized_profit": 19321000.0,
+      "profit_per_applicant": 644.0333333333333
+    }
+  ],
+  "feature_importance_val": {
+    "RevolvingUtilizationOfUnsecuredLines": {
+      "mean": 0.0695,
+      "std": 0.00248
+    },
+    "NumberOfTimes90DaysLate": {
+      "mean": 0.03022,
+      "std": 0.00121
+    },
+    "NumberOfTime30-59DaysPastDueNotWorse": {
+      "mean": 0.02856,
+      "std": 0.00202
+    },
+    "NumberOfTime60-89DaysPastDueNotWorse": {
+      "mean": 0.0113,
+      "std": 0.00098
+    },
+    "age": {
+      "mean": 0.01102,
+      "std": 0.00044
+    },
+    "NumberOfOpenCreditLinesAndLoans": {
+      "mean": 0.00482,
+      "std": 0.00053
+    },
+    "DebtRatio": {
+      "mean": 0.00469,
+      "std": 0.00063
+    },
+    "MonthlyIncome": {
+      "mean": 0.00266,
+      "std": 0.00051
+    },
+    "NumberRealEstateLoansOrLines": {
+      "mean": 0.00226,
+      "std": 0.00054
+    },
+    "LateCodeFlag": {
+      "mean": 0.00089,
+      "std": 8e-05
+    },
+    "NumberOfDependents": {
+      "mean": 0.00028,
+      "std": 0.00019
+    }
+  },
+  "test": {
+    "metrics": {
+      "baseline_LogReg_L2": {
+        "roc_auc": 0.8167539180268654,
+        "gini": 0.6335078360537307,
+        "ks": 0.4883307893865978,
+        "pr_auc": 0.3578566974738189,
+        "brier": 0.05247661392470778,
+        "log_loss": 0.1987226141391935,
+        "ece": 0.012285619953868305,
+        "mean_pred": 0.06705728495914506,
+        "base_rate": 0.06683333333333333
+      },
+      "baseline_LogReg_L2_calibrated_isotonic": {
+        "roc_auc": 0.8160449920029361,
+        "gini": 0.6320899840058722,
+        "ks": 0.4856985060121619,
+        "pr_auc": 0.3429632779003626,
+        "brier": 0.051200805933262504,
+        "log_loss": 0.19217968674703365,
+        "ece": 0.0034367418308450005,
+        "mean_pred": 0.06699059714338154,
+        "base_rate": 0.06683333333333333
+      },
+      "XGBoost_raw": {
+        "roc_auc": 0.866138351210739,
+        "gini": 0.732276702421478,
+        "ks": 0.5743899761223838,
+        "pr_auc": 0.4040772598999347,
+        "brier": 0.13985252251583632,
+        "log_loss": 0.43964002048814055,
+        "ece": 0.24777347479263945,
+        "mean_pred": 0.31460681557655334,
+        "base_rate": 0.06683333333333333
+      },
+      "XGBoost_calibrated_isotonic": {
+        "roc_auc": 0.864897116024014,
+        "gini": 0.729794232048028,
+        "ks": 0.5705378454203837,
+        "pr_auc": 0.3843157104326526,
+        "brier": 0.049049086429089825,
+        "log_loss": 0.17833839518872915,
+        "ece": 0.006037401536863765,
+        "mean_pred": 0.06744745362204267,
+        "base_rate": 0.06683333333333333
+      }
+    },
+    "profit": {
+      "accept_all": {
+        "n_accepted": 30000,
+        "accept_rate": 1.0,
+        "default_rate_accepted": 0.06683333333333333,
+        "realized_profit": 15965000.0,
+        "profit_per_applicant": 532.1666666666666
+      },
+      "baseline_LogReg_L2": {
+        "n_accepted": 11461,
+        "accept_rate": 0.38203333333333334,
+        "default_rate_accepted": 0.015356426140825408,
+        "realized_profit": 10229000.0,
+        "profit_per_applicant": 340.96666666666664,
+        "threshold": 0.03424978678562594
+      },
+      "baseline_LogReg_L2_calibrated": {
+        "n_accepted": 22195,
+        "accept_rate": 0.7398333333333333,
+        "default_rate_accepted": 0.026267177292182923,
+        "realized_profit": 18114000.0,
+        "profit_per_applicant": 603.8,
+        "threshold": 0.049316054715622754
+      },
+      "final_raw_uncalibrated": {
+        "n_accepted": 379,
+        "accept_rate": 0.012633333333333333,
+        "default_rate_accepted": 0.005277044854881266,
+        "realized_profit": 365000.0,
+        "profit_per_applicant": 12.166666666666666,
+        "threshold": 0.031152382493019104,
+        "expected_profit_claimed": 312367.4375
+      },
+      "final_calibrated": {
+        "n_accepted": 24516,
+        "accept_rate": 0.8172,
+        "default_rate_accepted": 0.02369880894109969,
+        "realized_profit": 20449000.0,
+        "profit_per_applicant": 681.6333333333333,
+        "threshold": 0.09065040946006775,
+        "expected_profit_claimed": 20302306.283343233
+      }
+    }
+  },
+  "runtime_seconds": 9.1,
+  "environment": {
+    "python": "3.9.6",
+    "sklearn": "1.6.1",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  }
+}

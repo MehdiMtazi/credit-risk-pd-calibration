@@ -1,0 +1,53 @@
+{
+  "n_rows": 150000,
+  "n_features": 10,
+  "default_rate": 0.06684,
+  "anomalies": {
+    "age_equal_0": 1,
+    "late_code_96_98_by_col": {
+      "NumberOfTime30-59DaysPastDueNotWorse": 269,
+      "NumberOfTimes90DaysLate": 269,
+      "NumberOfTime60-89DaysPastDueNotWorse": 269
+    },
+    "rows_with_any_late_code": 269,
+    "debt_ratio_gt_1": 35137,
+    "debt_ratio_gt_100": 24380,
+    "revolving_util_gt_1": 3321,
+    "revolving_util_gt_1000": 172,
+    "revolving_util_max": 50708.0,
+    "default_rate_late_code_rows": 0.5464684014869888
+  },
+  "debt_ratio_vs_missing_income": {
+    "n_income_missing": 29731,
+    "share_debt_ratio_gt_1_when_income_missing": 0.9385489892704585,
+    "share_debt_ratio_gt_1_when_income_observed": 0.060140185750276465,
+    "median_debt_ratio_when_income_missing": 1159.0,
+    "median_debt_ratio_when_income_observed": 0.296022604
+  },
+  "missing_rate_raw": {
+    "MonthlyIncome": 0.19820666666666667,
+    "NumberOfDependents": 0.02616
+  },
+  "split": {
+    "train": {
+      "n": 90000,
+      "default_rate": 0.06684444444444444
+    },
+    "val": {
+      "n": 30000,
+      "default_rate": 0.06683333333333333
+    },
+    "test": {
+      "n": 30000,
+      "default_rate": 0.06683333333333333
+    }
+  },
+  "train_missing_rate_after_rules": {
+    "NumberOfTime30-59DaysPastDueNotWorse": 0.0017777777777777779,
+    "MonthlyIncome": 0.19793333333333332,
+    "NumberOfTimes90DaysLate": 0.0017777777777777779,
+    "NumberOfTime60-89DaysPastDueNotWorse": 0.0017777777777777779,
+    "NumberOfDependents": 0.025733333333333334
+  },
+  "train_debt_ratio_p99": 5011.009999999995
+}
